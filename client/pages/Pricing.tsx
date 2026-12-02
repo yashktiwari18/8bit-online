@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ContactModal from "@/components/ContactModal";
-import { Check, Star, ArrowRight, Smartphone, Globe, Monitor, Package } from "lucide-react";
+import { Check, Star, ArrowRight, Smartphone, Globe, Monitor, Package, Wrench } from "lucide-react";
 
 const pricingPlans = [
   {
@@ -90,6 +90,44 @@ const pricingPlans = [
     examples: "Complete Business Solution",
     icon: Package,
     color: "from-orange-500 to-red-500",
+    popular: true
+  }
+];
+
+const supportPlans = [
+  {
+    id: "support-1m",
+    name: "1 Month Support",
+    price: "₹2,000",
+    originalPrice: null,
+    duration: "1 Month Plan",
+    description: "Ideal for quick updates and short-term maintenance on your existing website",
+    features: [
+      "Content, Text & Image Updates",
+      "UI / Layout & Section Changes",
+      "Bug Fixes & Broken Link Repairs",
+      "Performance & Security Checks",
+      "WhatsApp & Email Support"
+    ],
+    color: "from-blue-500 to-indigo-500",
+    popular: false
+  },
+  {
+    id: "support-6m",
+    name: "6 Months Support",
+    price: "₹10,000",
+    originalPrice: "₹12,000",
+    duration: "6 Months Plan • Save ₹2,000",
+    description: "Best value for ongoing website updates, improvements, and priority care",
+    features: [
+      "Everything in 1 Month Support",
+      "Regular Content & UI Updates",
+      "New Sections or Feature Enhancements",
+      "Regular Backups & Uptime Monitoring",
+      "SEO & Speed Optimization Checks",
+      "Priority WhatsApp & Email Support"
+    ],
+    color: "from-emerald-500 to-teal-500",
     popular: true
   }
 ];
@@ -216,6 +254,83 @@ export default function Pricing() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Support Services */}
+      <section id="support" className="pb-20 md:pb-32">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-14">
+            <span className="px-4 py-2 rounded-full bg-primary/10 text-primary font-semibold text-sm inline-block mb-4">
+              🛠️ Website Support &amp; Maintenance
+            </span>
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+              Already Have an Existing Website?
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Need changes, updates, or ongoing maintenance for a website we built or your inbuilt site? Pick a flexible support plan.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            {supportPlans.map((plan) => (
+              <div
+                key={plan.id}
+                className={`relative bg-gradient-to-b from-white/90 to-white/60 dark:bg-slate-900 rounded-3xl p-8 border hover:-translate-y-2 transform-gpu transition-all duration-500 backdrop-blur-xl flex flex-col justify-between ${plan.popular
+                  ? 'border-white shadow-[0_30px_60px_-15px_rgba(16,185,129,0.35),_inset_0_2px_15px_rgba(255,255,255,1)] ring-2 ring-primary z-10'
+                  : 'border-white/80 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.1),_inset_0_2px_10px_rgba(255,255,255,0.8)] hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.2)]'
+                  }`}
+              >
+                {plan.popular && (
+                  <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                    <span className="bg-gradient-to-r from-primary to-secondary text-white px-4 py-2 rounded-full text-sm font-semibold flex items-center gap-1 whitespace-nowrap">
+                      <Star size={16} className="fill-current" />
+                      Best Value
+                    </span>
+                  </div>
+                )}
+
+                <div>
+                  <div className={`inline-flex p-3 rounded-xl bg-gradient-to-br ${plan.color} text-white mb-6`}>
+                    <Wrench size={24} />
+                  </div>
+
+                  <h3 className="text-2xl font-bold text-foreground mb-2">{plan.name}</h3>
+                  <p className="text-muted-foreground mb-6">{plan.description}</p>
+
+                  <div className="mb-6">
+                    <div className="flex items-baseline gap-2 mb-2">
+                      <span className="text-3xl font-bold text-foreground">{plan.price}</span>
+                      {plan.originalPrice && (
+                        <span className="text-sm text-muted-foreground line-through">{plan.originalPrice}</span>
+                      )}
+                    </div>
+                    <p className="text-sm text-primary font-semibold">{plan.duration}</p>
+                  </div>
+
+                  <ul className="space-y-3 mb-8">
+                    {plan.features.map((feature, featureIndex) => (
+                      <li key={featureIndex} className="flex items-center gap-3">
+                        <Check size={16} className="text-green-500 flex-shrink-0" />
+                        <span className="text-sm text-foreground">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <button
+                  onClick={handleContactClick}
+                  className={`w-full py-3 px-6 rounded-lg font-semibold transition-all transform hover:scale-105 flex items-center justify-center gap-2 ${plan.popular
+                    ? 'bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg'
+                    : 'border-2 border-primary text-primary hover:bg-primary/5'
+                    }`}
+                >
+                  Get Started
+                  <ArrowRight size={16} />
+                </button>
+              </div>
+            ))}
           </div>
         </div>
       </section>
