@@ -40,6 +40,9 @@ jobs:
       - name: Build Vite project
         run: pnpm run build:github-pages
 
+      - name: Add SPA 404 fallback
+        run: cp docs/index.html docs/404.html
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
